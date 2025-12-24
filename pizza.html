@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Pizza - Labenne | Pizzas Artisanales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #f7931e;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --accent-color: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        } /* [web:14][web:24] */
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            padding-top: 70px;
+        } /* [web:19][web:22] */
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-color) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23ff6b35" width="1200" height="800"/><circle fill="%23f7931e" opacity="0.3" cx="200" cy="200" r="150"/><circle fill="%23e74c3c" opacity="0.2" cx="1000" cy="600" r="200"/><path fill="%23ffffff" opacity="0.1" d="M0 400 Q300 200 600 400 T1200 400"/></svg>');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.05"/><circle cx="50" cy="10" r="0.8" fill="%23ffffff" opacity="0.08"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* About section */
+        #about {
+            scroll-margin-top: 80px;
+        } /* [web:14][web:24] */
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Cards */
+        .pizza-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .pizza-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .pizza-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .pizza-price {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* Contact info */
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        /* Map */
+        #map {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,53,0.6);
+            color: white !important;
+        }
+
+        .footer {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            
+            .pizza-card img {
+                height: 200px;
+            }
+
+            body {
+                padding-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-pizza-slice me-2"></i>
+                Michael Pizza
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#location">Localisation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center hero-content">
+                    <h1 data-aos="fade-up">Michael Pizza</h1>
+                    <p data-aos="fade-up" data-aos-delay="200">
+                        Les meilleures pizzas artisanales de Labenne<br>
+                        <strong>Fraîches, savoureuses, inoubliables</strong>
+                    </p>
+                    <a href="tel:+33766380891" class="btn btn-primary btn-lg" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-phone me-2"></i>Appeler la pizzeria
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect fill='%23ff6b35' width='800' height='600' rx='20'/><circle fill='%23f7931e' cx='400' cy='300' r='250' opacity='0.3'/><text x='400' y='320' font-family='Arial' font-size='48' fill='white' text-anchor='middle' font-weight='bold'>PIZZA</text></svg>" 
+                         class="img-fluid rounded-4 shadow-lg floating" alt="Pizzeria Michael Pizza">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2 class="display-5 fw-bold mb-4 text-primary">Bienvenue chez Michael Pizza</h2>
+                    <p class="lead mb-4">
+                        Depuis 15 ans, Michael Pizza régale les gourmands de Labenne avec des pizzas artisanales préparées avec passion, dans une ambiance conviviale et chaleureuse.
+                    </p>
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="fas fa-fire fa-3x text-primary mb-3"></i>
+                            <h5>Pâte Maison</h5>
+                            <p>Préparée chaque jour sur place.</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="fas fa-leaf fa-3x text-primary mb-3"></i>
+                            <h5>Ingrédients Frais</h5>
+                            <p>Produits locaux et de saison.</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h5>Rapidité</h5>
+                            <p>Service moyen en 20 minutes.</p>
+                        </div>
+                    </div>
+                    <p>
+                        Sur place, à emporter ou en commande par téléphone, profitez d’un large choix de recettes classiques et originales, adaptées à tous les goûts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold mb-4">Notre Menu</h2>
+                <p class="lead">Découvrez nos pizzas artisanales et leurs prix</p>
+            </div>
+            
+            <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-lg-4 col-md-6">
+                    <div class="pizza-card h-100">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect fill='%23f8f9fa' width='400' height='250'/><circle fill='%23ff6b35' cx='100' cy='80' r='60'/><circle fill='%23f7931e' cx='200' cy='120' r='50'/><circle fill='%23e74c3c' cx='300' cy='90' r='45'/><rect fill='%23ffffff' x='50' y='150' width='300' height='80' rx='10'/><text x='200' y='175' font-family='Arial' font-size='16' fill='%232c3e50' text-anchor='middle'>Margherita</text></svg>" alt="Pizza Margherita" class="w-100">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Pizza Margherita</h5>
+                            <p class="text-muted mb-3">Tomate, mozzarella fior di latte, basilic frais.</p>
+                            <span class="pizza-price">12,50€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pizza-card h-100">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect fill='%23f8f9fa' width='400' height='250'/><circle fill='%23ff6b35' cx='80' cy='70' r='50'/><circle fill='%23f7931e' cx='180' cy='110' r='55'/><circle fill='%23e74c3c' cx='280' cy='85' r='48'/><rect fill='%23ffffff' x='40' y='140' width='320' height='90' rx='12'/><text x='200' y='170' font-family='Arial' font-size='16' fill='%232c3e50' text-anchor='middle'>4 Fromages</text></svg>" alt="Pizza 4 Fromages" class="w-100">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Pizza 4 Fromages</h5>
+                            <p class="text-muted mb-3">Mozzarella, gorgonzola, emmental, chèvre.</p>
+                            <span class="pizza-price">14,80€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pizza-card h-100">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect fill='%23f8f9fa' width='400' height='250'/><circle fill='%23ff6347' cx='120' cy='90' r='55'/><rect fill='%23f7931e' x='160' y='70' width='60' height='30' rx='5'/><circle fill='%23e74c3c' cx='260' cy='100' r='52'/><rect fill='%23ffffff' x='60' y='155' width='280' height='75' rx='8'/><text x='200' y='185' font-family='Arial' font-size='15' fill='%232c3e50' text-anchor='middle'>Reine</text></svg>" alt="Pizza Reine" class="w-100">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Pizza Reine</h5>
+                            <p class="text-muted mb-3">Jambon, champignons, tomate, mozzarella.</p>
+                            <span class="pizza-price">13,20€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pizza-card h-100">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect fill='%23f8f9fa' width='400' height='250'/><circle fill='%23ff6b35' cx='90' cy='75' r='58'/><circle fill='%23e67e22' cx='190' cy='115' r='53'/><circle fill='%23c0392b' cx='290' cy='95' r='50'/><rect fill='%23ffffff' x='45' y='145' width='310' height='85' rx='10'/><text x='200' y='178' font-family='Arial' font-size='16' fill='%232c3e50' text-anchor='middle'>Michael Spéciale</text></svg>" alt="Pizza Michael Spéciale" class="w-100">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Michael Spéciale</h5>
+                            <p class="text-muted mb-3">Merguez, poivrons, oignons, mozzarella.</p>
+                            <span class="pizza-price">15,50€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pizza-card h-100">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect fill='%23f8f9fa' width='400' height='250'/><circle fill='%23ff4757' cx='110' cy='85' r='56'/><circle fill='%2332ff7e' cx='210' cy='125' r='51'/><circle fill='%239c88ff' cx='310' cy='105' r='49'/><rect fill='%23ffffff' x='55' y='152' width='290' height='82' rx='9'/><text x='200' y='182' font-family='Arial' font-size='15' fill='%232c3e50' text-anchor='middle'>Végétarienne</text></svg>" alt="Pizza Végétarienne" class="w-100">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Pizza Végétarienne</h5>
+                            <p class="text-muted mb-3">Légumes grillés, mozzarella, sauce tomate.</p>
+                            <span class="pizza-price">13,90€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pizza-card h-100">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect fill='%23f8f9fa' width='400' height='250'/><circle fill='%23fdcb6e' cx='130' cy='95' r='54'/><circle fill='%23e17055' cx='230' cy='135' r='52'/><circle fill='%236c5ce7' cx='330' cy='115' r='47'/><rect fill='%23ffffff' x='65' y='160' width='270' height='78' rx='11'/><text x='200' y='190' font-family='Arial' font-size='16' fill='%232c3e50' text-anchor='middle'>Calzone</text></svg>" alt="Calzone" class="w-100">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Calzone Jambon</h5>
+                            <p class="text-muted mb-3">Jambon, fromage, champignons, pliée.</p>
+                            <span class="pizza-price">14,00€</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="contact-info">
+                        <h3 class="mb-4"><i class="fas fa-map-marker-alt me-3"></i>Où nous trouver</h3>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-map-marker-alt me-2"></i>Adresse</h5>
+                            <p class="mb-0">
+                                119 Avenue Charles de Gaulle<br>
+                                40510 Labenne, France
+                            </p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-clock me-2"></i>Horaires</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Lundi - Jeudi</strong> : 11h30-14h00 | 18h30-22h00</li>
+                                <li><strong>Vendredi - Samedi</strong> : 11h30-14h00 | 18h30-23h00</li>
+                                <li><strong>Dimanche</strong> : 18h30-22h00</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5><i class="fas fa-phone me-2"></i>Téléphone</h5>
+                            <p class="mb-0 fs-5 fw-bold">07 66 38 08 91</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div id="map" class="ratio ratio-4x3">
+                        <!-- IFRAME Google Maps sans clé API [web:44][web:41] -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2823.407274969087!2d-1.431!3d43.61!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3A0x0000000000000000!2s119%20Av.%20Charles%20de%20Gaulle%2C%2040510%20Labenne!5e0!3m2!1sfr!2sfr!4v1700000000000"
+                            style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container" data-aos="zoom-in">
+            <h2 class="display-5 fw-bold mb-4">Envie d'une pizza ?</h2>
+            <p class="lead mb-4">Appelez-nous pour commander ou réserver.</p>
+            <a href="tel:+33766380891" class="btn btn-light btn-lg">
+                <i class="fas fa-phone me-2"></i>Appeler
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3"><i class="fas fa-pizza-slice me-2"></i>Michael Pizza</h5>
+                    <p>119 Avenue Charles de Gaulle<br>40510 Labenne<br>France</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Horaires</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-1">Lun-Jeu: 11h30-22h</li>
+                        <li class="mb-1">Ven-Sam: 11h30-23h</li>
+                        <li>Dim: 18h30-22h</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Contact</h5>
+                    <div>
+                        <a href="tel:+33766380891" class="text-white">
+                            <i class="fas fa-phone me-2"></i>07 66 38 08 91
+                        </a>
+                    </div>
+                    <div class="mt-2">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 Michael Pizza. Tous droits réservés. | Labenne, France</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Effet navbar au scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mise à jour du lien actif dans la navbar
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Plus aucun appel à l'API JS Google Maps, uniquement l'iframe (pas de clé nécessaire). [web:44][web:41]
+    </script>
+
+</body>
+</html>
